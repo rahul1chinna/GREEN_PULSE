@@ -3,10 +3,9 @@
   "appId":  "1:736468146581:web:6841c3bc5bf35096463e9c",
   "apiKey": "AIzaSyDdoAhL2-BToebDLx1w0L5S_HdiSyresEk",
   "authDomain": "green-pulse-6e481.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-d18ae69f-8988-4b97-8590-8581da1edba1",
+  "firestoreDatabaseId": "(default)",
   "storageBucket":"green-pulse-6e481.firebasestorage.app",
   "messagingSenderId": "736468146581",
   "measurementId": "G-1C3QT92496",
-  "oAuthClientId": "489996857728-3lc68pjhhkbqs4nj2blg3ntcihrt8k1s.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
