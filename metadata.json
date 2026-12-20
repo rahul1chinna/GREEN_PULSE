@@ -1,0 +1,6 @@
+{
+  "name": "GreenPulse",
+  "description": "Measure Your Impact. Track Your Progress. Build a Greener Future. Complete carbon footprint monitoring, India-specific emission factor calculator, eco-action tracking, and tree plantation log platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

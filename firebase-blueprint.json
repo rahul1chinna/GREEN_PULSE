@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and sustainability preferences. PII email is strictly owner-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 120 },
+        "householdSize": { "type": "number" },
+        "sustainabilityTargetPct": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "householdSize", "sustainabilityTargetPct", "createdAt", "updatedAt"]
+    },
+    "CarbonRecord": {
+      "title": "CarbonRecord",
+      "description": "Monthly carbon footprint calculation snapshot owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportingPeriod": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "maxLength": 7 },
+        "electricityKwh": { "type": "number" },
+        "electricityBillInr": { "type": "number" },
+        "gridFactor": { "type": "number" },
+        "petrolLitres": { "type": "number" },
+        "dieselLitres": { "type": "number" },
+        "cngKg": { "type": "number" },
+        "twoWheelerKm": { "type": "number" },
+        "carKm": { "type": "number" },
+        "busKm": { "type": "number" },
+        "metroTrainKm": { "type": "number" },
+        "airShortKm": { "type": "number" },
+        "airLongKm": { "type": "number" },
+        "evKwh": { "type": "number" },
+        "vegMeals": { "type": "number" },
+        "nonVegMeals": { "type": "number" },
+        "dairyLitres": { "type": "number" },
+        "foodWasteKg": { "type": "number" },
+        "dietType": { "type": "string", "enum": ["vegan", "vegetarian", "eggetarian", "mixed", "high-meat"] },
+        "waterLitres": { "type": "number" },
+        "generalWasteKg": { "type": "number" },
+        "recycledWasteKg": { "type": "number" },
+        "organicWasteKg": { "type": "number" },
+        "plasticWasteKg": { "type": "number" },
+        "segregatesWaste": { "type": "boolean" },
+        "electricityKg": { "type": "number" },
+        "transportKg": { "type": "number" },
+        "foodKg": { "type": "number" },
+        "waterKg": { "type": "number" },
+        "wasteKg": { "type": "number" },
+        "totalKg": { "type": "number" },
+        "annualEstKg": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "reportingPeriod",
+        "electricityKwh",
+        "gridFactor",
+        "electricityKg",
+        "transportKg",
+        "foodKg",
+        "waterKg",
+        "wasteKg",
+        "totalKg",
+        "annualEstKg",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomEmissionFactor": {
+      "title": "CustomEmissionFactor",
+      "description": "User-saved custom emission factor entry for specialized accounting.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 48 },
+        "activity": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "emissionFactor": { "type": "number" },
+        "geographicalRegion": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "maxLength": 160 },
+        "reportingYear": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "activity", "unit", "emissionFactor", "geographicalRegion", "source", "reportingYear", "createdAt"]
+    },
+    "EcoActivity": {
+      "title": "EcoActivity",
+      "description": "Completed eco-friendly tip or daily/weekly sustainability challenge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tipId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 48 },
+        "challengeType": { "type": "string", "enum": ["tip", "daily", "weekly"] },
+        "points": { "type": "number" },
+        "completedDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tipId", "activityName", "category", "challengeType", "points", "completedDate", "createdAt"]
+    },
+    "UserGoal": {
+      "title": "UserGoal",
+      "description": "Personal sustainability target tracked by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "goalName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 48 },
+        "targetValue": { "type": "number" },
+        "currentProgress": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "deadline": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "goalName", "category", "targetValue", "currentProgress", "unit", "deadline", "status", "createdAt", "updatedAt"]
+    },
+    "TreeLog": {
+      "title": "TreeLog",
+      "description": "Tree plantation activity entry with species, location, survival status, and growth notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "species": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "count": { "type": "number" },
+        "plantationDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classification": { "type": "string", "enum": ["native", "non-native"] },
+        "organization": { "type": "string", "maxLength": 120 },
+        "survivalStatus": { "type": "string", "enum": ["healthy", "monitoring", "needs-care", "lost"] },
+        "growthNotes": { "type": "string", "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "species", "count", "plantationDate", "location", "classification", "survivalStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document containing personal preferences and PII."
+    },
+    "/carbonRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/CarbonRecord" },
+      "description": "Per-user monthly carbon footprint calculation records."
+    },
+    "/customEmissionFactors/{factorId}": {
+      "schema": { "$ref": "#/entities/CustomEmissionFactor" },
+      "description": "Per-user custom emission factors added via the Emission Factor Calculator."
+    },
+    "/ecoActivities/{activityId}": {
+      "schema": { "$ref": "#/entities/EcoActivity" },
+      "description": "Per-user completed eco tips and sustainability challenges."
+    },
+    "/userGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/UserGoal" },
+      "description": "Per-user sustainability goals with progress tracking."
+    },
+    "/treeLogs/{treeId}": {
+      "schema": { "$ref": "#/entities/TreeLog" },
+      "description": "Per-user tree plantation log entries and maintenance updates."
+    }
+  }
+}
