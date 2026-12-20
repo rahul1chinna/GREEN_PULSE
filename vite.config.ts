@@ -7,7 +7,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     preview: {
-  allowedHosts: ['green-pulse-215x.onrender.com'],
+      allowedHosts: true,
 },
     plugins: [
       react(),
